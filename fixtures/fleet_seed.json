@@ -1,0 +1,117 @@
+{
+  "operator": {
+    "username": "can01",
+    "password": "can01",
+    "display_name": "录包员一号"
+  },
+  "channels": [
+    {
+      "name": "CAN_A",
+      "note": "驱动桥",
+      "nominal_bitrate": 500000,
+      "data_bitrate": 2000000,
+      "load_threshold_pct": 70,
+      "clock_hz": 80000000,
+      "nom_prescaler": 1,
+      "nom_tseg1": 127,
+      "nom_tseg2": 32,
+      "nom_sjw": 8,
+      "dat_prescaler": 1,
+      "dat_tseg1": 29,
+      "dat_tseg2": 10,
+      "dat_sjw": 4
+    },
+    {
+      "name": "CAN_B",
+      "note": "座舱",
+      "nominal_bitrate": 500000,
+      "data_bitrate": 5000000,
+      "load_threshold_pct": 55,
+      "clock_hz": 80000000,
+      "nom_prescaler": 1,
+      "nom_tseg1": 127,
+      "nom_tseg2": 32,
+      "nom_sjw": 8,
+      "dat_prescaler": 1,
+      "dat_tseg1": 11,
+      "dat_tseg2": 4,
+      "dat_sjw": 2
+    }
+  ],
+  "filters": [
+    {"channel": "CAN_A", "id_value": 416, "id_mask": 2047, "extended": false, "label": "逆变器专滤"},
+    {"channel": "CAN_A", "id_value": 689, "id_mask": 2047, "extended": false, "label": "电池专滤"},
+    {"channel": "CAN_A", "id_value": 419385573, "id_mask": 536870911, "extended": true, "label": "整车扩展专滤"},
+    {"channel": "CAN_B", "id_value": 801, "id_mask": 2047, "extended": false, "label": "仪表专滤"},
+    {"channel": "CAN_B", "id_value": 1024, "id_mask": 2047, "extended": false, "label": "网关专滤"},
+    {"channel": "CAN_B", "id_value": 417001744, "id_mask": 536870911, "extended": true, "label": "诊断扩展专滤"}
+  ],
+  "ecus": [
+    {"channel": "CAN_A", "ecu_name": "INV-A", "arbitration_id": 416, "extended": false, "tec": 0, "rec": 0},
+    {"channel": "CAN_A", "ecu_name": "BMS-A", "arbitration_id": 689, "extended": false, "tec": 12, "rec": 1},
+    {"channel": "CAN_A", "ecu_name": "VCU-A", "arbitration_id": 419385573, "extended": true, "tec": 4, "rec": 0},
+    {"channel": "CAN_B", "ecu_name": "ICM-B", "arbitration_id": 801, "extended": false, "tec": 8, "rec": 2},
+    {"channel": "CAN_B", "ecu_name": "GW-B", "arbitration_id": 1024, "extended": false, "tec": 260, "rec": 0},
+    {"channel": "CAN_B", "ecu_name": "DIAG-B", "arbitration_id": 417001744, "extended": true, "tec": 140, "rec": 6}
+  ],
+  "frames": [
+    {
+      "channel": "CAN_A",
+      "arbitration_hex": "1A0",
+      "extended": false,
+      "brs": 1,
+      "esi": 0,
+      "dlc": 8,
+      "payload_hex": "1122334455667788",
+      "remote": false,
+      "sequence": 10,
+      "ecu_name": "INV-A"
+    },
+    {
+      "channel": "CAN_A",
+      "arbitration_hex": "2B1",
+      "extended": false,
+      "brs": 1,
+      "esi": 0,
+      "dlc": 4,
+      "payload_hex": "AABBCCDD",
+      "remote": false,
+      "sequence": 11,
+      "ecu_name": "BMS-A"
+    },
+    {
+      "channel": "CAN_A",
+      "arbitration_hex": "18FF50E5",
+      "extended": true,
+      "brs": 1,
+      "esi": 0,
+      "dlc": 9,
+      "payload_hex": "0102030405060708090A0B0C",
+      "remote": false,
+      "sequence": 12,
+      "ecu_name": "VCU-A"
+    },
+    {
+      "channel": "CAN_B",
+      "arbitration_hex": "321",
+      "extended": false,
+      "brs": 1,
+      "esi": 0,
+      "dlc": 8,
+      "payload_hex": "0102030405060708",
+      "remote": false,
+      "sequence": 7,
+      "ecu_name": "ICM-B"
+    }
+  ],
+  "burst": {
+    "channel": "CAN_B",
+    "pulses": 220,
+    "spacing_ms": 4,
+    "lead_ms": 4,
+    "nom_bits": 1400,
+    "dat_bits": 0,
+    "nominal_bitrate": 500000,
+    "data_bitrate": 5000000
+  }
+}

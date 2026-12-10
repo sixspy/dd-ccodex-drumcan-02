@@ -1,0 +1,12 @@
+services:
+  drumcan:
+    build: .
+    ports:
+      - "15312:15311"
+    environment:
+      DRUMCAN_DB: /data/drumcan.sqlite
+      PYTHONPATH: /app/backend
+    volumes:
+      - drumcan_data:/data
+volumes:
+  drumcan_data:

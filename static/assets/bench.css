@@ -1,0 +1,28 @@
+:root {
+  --bg: #0e120e; --panel: #171d17; --steel: #7fadc4; --text: #e6efe6;
+  --muted: #8a9a8a; --line: #2c382c; --danger: #d4745c; --ok: #7ab87a;
+}
+* { box-sizing: border-box; }
+body { margin:0; color:var(--text); font-family:"Source Sans 3","PingFang SC",sans-serif; background:var(--bg); }
+.auth { min-height:100vh; display:grid; place-items:center; background:repeating-linear-gradient(0deg,transparent,transparent 23px,rgba(44,56,44,.35) 24px),var(--bg); }
+.auth-box { width:380px; background:var(--panel); border:1px solid var(--line); padding:24px; }
+.auth-box h1 { margin:0; color:var(--steel); letter-spacing:.1em; }
+.auth-box input { width:100%; margin:8px 0; padding:10px; background:#0c100c; color:var(--text); border:1px solid var(--line); }
+.act { background:var(--steel); color:#102028; border:0; padding:9px 14px; font-weight:700; cursor:pointer; }
+.bench { min-height:100vh; display:flex; flex-direction:column; }
+.bar { display:flex; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); background:#121812; }
+.brand { font-weight:800; color:var(--steel); letter-spacing:.08em; }
+.load { flex:1; height:10px; background:#0c100c; border:1px solid var(--line); position:relative; }
+.load > i { position:absolute; left:0; top:0; bottom:0; background:var(--steel); }
+.work { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px; }
+.card { background:var(--panel); border:1px solid var(--line); padding:12px; }
+.card h2 { margin:0 0 10px; font-size:14px; color:var(--steel); }
+input, textarea, select { width:100%; margin:6px 0 10px; padding:8px; background:#0c100c; color:var(--text); border:1px solid var(--line); font-family:ui-monospace,Consolas,monospace; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.bytes { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+.byte { width:42px; height:42px; display:grid; place-items:center; background:#0c100c; border:1px solid var(--line); font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+.byte.flag { border-color:var(--steel); color:var(--steel); }
+.tables { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 12px 12px; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { border-bottom:1px solid var(--line); padding:6px; text-align:left; }
+.err { color:var(--danger); } .ok { color:var(--ok); }
