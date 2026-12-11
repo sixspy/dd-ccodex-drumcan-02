@@ -1,4 +1,10 @@
-"""正式册的整笔写入：册页、册脊、占用和序号游标同一事务。"""
+"""正式册的整笔写入：册页、册脊、占用和序号游标同一事务。
+
+drumcan-02 口径（乙路径，选定后不再改口）：
+速率切换位在控制场与数据场之间改口的帧只能整笔进废帧匣，永远不得到此落册。
+commit_folio 在写事务内再核一次两处切换位，作为判定链之外的写入闸门：
+即便上游判定被武装切口改写，闸门也会回滚整笔并拒写，正式录包册保持零净增。
+"""
 
 from __future__ import annotations
 
@@ -8,8 +14,26 @@ import time
 from drumcan.services.clock_svc import peek_next
 
 
+class FolioRefusedError(RuntimeError):
+    """写入闸门拒绝一帧入册。原因码随异常带出，交由投喂入口改写废帧匣。"""
+
+    def __init__(self, reason_code: str, reason_text: str) -> None:
+        super().__init__(reason_text)
+        self.reason_code = reason_code
+        self.reason_text = reason_text
+
+
 def wall_now() -> str:
     return time.strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _assert_brs_gate(report: dict) -> None:
+    brs_view = report.get("brs") or {}
+    control = brs_view.get("control")
+    data_phase = brs_view.get("data_phase")
+    if isinstance(control, int) and not isinstance(control, bool) and isinstance(data_phase, int) and not isinstance(data_phase, bool):
+        if control != data_phase:
+            raise FolioRefusedError("brs_flip", "速率切换位在控制场与数据场之间改了口")
 
 
 def verify_pair(conn, folio_id: int) -> bool:
@@ -34,6 +58,8 @@ def commit_folio(conn, report: dict, operator_name: str) -> int:
     ms = peek_next(conn)
     wall = wall_now()
     wire = report.get("wire") or {}
+    # 写入闸门：改口帧在事务开启前就拦下，正式册一行都不许落。
+    _assert_brs_gate(report)
     conn.execute("BEGIN")
     try:
         cur = conn.execute(

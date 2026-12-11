@@ -1,4 +1,29 @@
 [
   {"name": "dlc_lie", "hex": "0c012308aabb"},
-  {"name": "esi", "hex": "1c012302aabb"}
+  {"name": "esi", "hex": "1c012302aabb"},
+  {
+    "name": "DC-BRS-02",
+    "title": "速率切换中途改口",
+    "frame": {
+      "channel": "CAN_A",
+      "arbitration_hex": "1A0",
+      "extended": false,
+      "brs": 1,
+      "brs_data": 0,
+      "esi": 0,
+      "dlc": 8,
+      "payload_hex": "0102030405060708",
+      "remote": false,
+      "sequence": 9001,
+      "ecu_name": "INV-A",
+      "nominal_bitrate": 500000,
+      "data_bitrate": 2000000
+    },
+    "expect": {
+      "disposition": "scrap",
+      "reason_code": "brs_flip",
+      "folio_net_gain": 0,
+      "scrap_net_gain": 1
+    }
+  }
 ]

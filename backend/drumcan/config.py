@@ -34,3 +34,8 @@ def retx_window_ms() -> int:
 
 def load_window_ms() -> int:
     return int(os.environ.get("DRUMCAN_LOAD_WINDOW_MS", "1000"))
+
+
+def reject_storm_mem_cap_mib() -> int:
+    """拒收风暴下允许的 Python 堆增量上限（MiB）。台架标定值，可用环境变量收紧。"""
+    return int(os.environ.get("DRUMCAN_STORM_MEM_CAP_MIB", "16"))

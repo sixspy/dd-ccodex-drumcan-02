@@ -28,6 +28,9 @@ window.DrumPages.PreviewPage = {
     cuts: function () {
       return (this.report && this.report.cut_watch) || [];
     },
+    deliverable: function () {
+      return this.would === "folio";
+    },
   },
   watch: {
     active: function (value) {
@@ -74,6 +77,10 @@ window.DrumPages.PreviewPage = {
       <div v-if="report" class="grid-2" style="margin-top:14px">
         <article class="card">
           <h3>处置</h3>
+          <p v-if="!deliverable" class="banner bad">
+            不可交割：若落库将是 {{ would }}，此帧没有正式录包资格
+          </p>
+          <p v-else class="banner">可交割：若落库将是 {{ would }}</p>
           <p>若落库将是 {{ would }} 。原因 {{ report.reasons.length ? report.reasons.map(item => item.text).join("；") : "没有" }}</p>
           <p>干净：{{ report.clean ? "是" : "否" }}　电控：{{ report.ecu_name || "未填" }}</p>
         </article>
@@ -88,7 +95,12 @@ window.DrumPages.PreviewPage = {
         </article>
         <article class="card">
           <h3>速率与错误指示</h3>
-          <p>{{ report.brs.phase_text }}。{{ report.brs.rate_text }}</p>
+          <p :class="{ bad: report.brs && !report.brs.consistent }">
+            {{ report.brs.phase_text }}。{{ report.brs.rate_text }}
+            <span v-if="report.brs && !report.brs.consistent" class="banner bad" style="display:inline-block">
+              切换位改口：控制场 {{ report.brs.control }} / 数据场 {{ report.brs.data_phase }}
+            </span>
+          </p>
           <p>错误指示：{{ report.esi.meaning }}　登记：{{ report.esi.registry || "无" }}</p>
         </article>
         <article class="card">
